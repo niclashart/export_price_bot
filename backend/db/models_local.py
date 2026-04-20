@@ -31,6 +31,8 @@ class ShippingPrice(Base):
     transit_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
     pallet_type: Mapped[str | None] = mapped_column(String(50), nullable=True)
     price_per_pallet: Mapped[bool] = mapped_column(default=False)
+    service_level: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    incoterm: Mapped[str | None] = mapped_column(String(10), nullable=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
 
@@ -45,6 +47,32 @@ class CalculationResult(Base):
     total_cartons: Mapped[int] = mapped_column(Integer, default=0)
     total_weight_kg: Mapped[float] = mapped_column(Float)
     total_volume_m3: Mapped[float] = mapped_column(Float)
+    chargeable_weight_kg: Mapped[float | None] = mapped_column(Float, nullable=True)
+    volumetric_weight_kg: Mapped[float | None] = mapped_column(Float, nullable=True)
+    un_number: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    hazard_class: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    incoterm: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    service_level: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    best_carrier: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    best_price: Mapped[float | None] = mapped_column(Float, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+
+class ShipmentQuoteResult(Base):
+    __tablename__ = "shipment_quotes"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    destination_country: Mapped[str] = mapped_column(String(10))
+    package_count: Mapped[int] = mapped_column(Integer)
+    total_actual_weight_kg: Mapped[float] = mapped_column(Float)
+    volumetric_weight_kg: Mapped[float] = mapped_column(Float)
+    chargeable_weight_kg: Mapped[float] = mapped_column(Float)
+    total_volume_m3: Mapped[float] = mapped_column(Float)
+    un_number: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    hazard_class: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    incoterm: Mapped[str] = mapped_column(String(10), default="DAP")
+    service_level: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    description: Mapped[str | None] = mapped_column(String(500), nullable=True)
     best_carrier: Mapped[str | None] = mapped_column(String(255), nullable=True)
     best_price: Mapped[float | None] = mapped_column(Float, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)

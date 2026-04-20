@@ -29,11 +29,48 @@ export interface ShippingOption {
   price: number;
   currency: string;
   transit_days: number | null;
+  surcharges: SurchargeItem[];
+  total_price: number | null;
+  service_level: string | null;
+  incoterm: string | null;
+}
+
+export interface SurchargeItem {
+  name: string;
+  amount: number;
+  currency: string;
 }
 
 export interface CalculateResponse {
   product: Product;
   packaging: PackagingResult;
+  shipping_options: ShippingOption[];
+  chargeable_weight_kg: number | null;
+}
+
+export interface PackageDimensions {
+  length_cm: number;
+  width_cm: number;
+  height_cm: number;
+  actual_weight_kg: number;
+  quantity: number;
+}
+
+export interface ShipmentQuoteResponse {
+  total_actual_weight_kg: number;
+  volumetric_weight_kg: number;
+  chargeable_weight_kg: number;
+  total_volume_m3: number;
+  package_count: number;
+  packages: PackageDimensions[];
+  origin_country: string;
+  destination_country: string;
+  description: string | null;
+  un_number: string | null;
+  hazard_class: string | null;
+  stackable: boolean;
+  incoterm: string;
+  scope: string;
   shipping_options: ShippingOption[];
 }
 
@@ -79,6 +116,23 @@ export const api = {
     packaging_preference?: string;
   }) =>
     request<CalculateResponse>("/api/calculate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    }),
+  quote: (data: {
+    packages: PackageDimensions[];
+    destination_country: string;
+    origin_country?: string;
+    description?: string;
+    un_number?: string;
+    hazard_class?: string;
+    stackable?: boolean;
+    incoterm?: string;
+    scope?: string;
+    service_level?: string;
+  }) =>
+    request<ShipmentQuoteResponse>("/api/quote", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),

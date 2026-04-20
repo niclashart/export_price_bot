@@ -16,6 +16,8 @@ OPTIONAL_COLUMNS = [
     "transit_days",
     "pallet_type",
     "price_per_pallet",
+    "service_level",
+    "incoterm",
 ]
 
 
@@ -74,6 +76,8 @@ def import_prices(
                 transit_days=int(row["transit_days"]) if "transit_days" in row and pd.notna(row.get("transit_days")) else None,
                 pallet_type=str(row.get("pallet_type", "")).strip() or None,
                 price_per_pallet=bool(row.get("price_per_pallet", False)),
+                service_level=str(row.get("service_level", "")).strip() or None,
+                incoterm=str(row.get("incoterm", "")).strip() or None,
             )
             session.add(price_row)
             imported += 1

@@ -15,39 +15,71 @@ export default function HistoryTable() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <p>Lade Historie...</p>;
-  if (history.length === 0) return <p className="text-zinc-400">Noch keine Berechnungen.</p>;
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center py-12">
+        <svg className="animate-spin h-6 w-6 text-primary" viewBox="0 0 24 24">
+          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+        </svg>
+      </div>
+    );
+  }
+
+  if (history.length === 0) {
+    return (
+      <div className="rounded-xl border border-border bg-card/50 p-12 text-center">
+        <h3 className="text-white font-medium mb-1">Keine Eintraege</h3>
+        <p className="text-sm text-muted">Bisherige Berechnungen erscheinen hier.</p>
+      </div>
+    );
+  }
 
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="border-b text-left">
-            <th className="pb-2">SKU</th>
-            <th className="pb-2">Anzahl</th>
-            <th className="pb-2">Land</th>
-            <th className="pb-2">Paletten</th>
-            <th className="pb-2">Gewicht</th>
-            <th className="pb-2">Bester Versand</th>
-            <th className="pb-2">Preis</th>
-            <th className="pb-2">Datum</th>
-          </tr>
-        </thead>
-        <tbody>
-          {history.map((h) => (
-            <tr key={h.id} className="border-b last:border-0">
-              <td className="py-2">{h.product_sku}</td>
-              <td className="py-2">{h.quantity}</td>
-              <td className="py-2">{h.destination_country}</td>
-              <td className="py-2">{h.total_pallets}</td>
-              <td className="py-2">{h.total_weight_kg} kg</td>
-              <td className="py-2">{h.best_carrier || "–"}</td>
-              <td className="py-2">{h.best_price != null ? `${h.best_price.toFixed(2)} EUR` : "–"}</td>
-              <td className="py-2">{new Date(h.created_at).toLocaleDateString("de-DE")}</td>
+    <div>
+      <div className="mb-6">
+        <h2 className="text-xl font-semibold text-white">Berechnungsverlauf</h2>
+        <p className="text-sm text-muted mt-1">{history.length} Eintraege</p>
+      </div>
+
+      <div className="rounded-xl border border-border overflow-hidden">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="bg-card/50 border-b border-border">
+              <th className="text-left px-5 py-3 text-xs font-semibold text-muted uppercase tracking-wide">SKU</th>
+              <th className="text-left px-5 py-3 text-xs font-semibold text-muted uppercase tracking-wide">Anzahl</th>
+              <th className="text-left px-5 py-3 text-xs font-semibold text-muted uppercase tracking-wide">Land</th>
+              <th className="text-left px-5 py-3 text-xs font-semibold text-muted uppercase tracking-wide">Paletten</th>
+              <th className="text-left px-5 py-3 text-xs font-semibold text-muted uppercase tracking-wide">Gewicht</th>
+              <th className="text-left px-5 py-3 text-xs font-semibold text-muted uppercase tracking-wide">Spediteur</th>
+              <th className="text-right px-5 py-3 text-xs font-semibold text-muted uppercase tracking-wide">Preis</th>
+              <th className="text-left px-5 py-3 text-xs font-semibold text-muted uppercase tracking-wide">Datum</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {history.map((h) => (
+              <tr key={h.id} className="border-b border-border last:border-0 hover:bg-card-hover transition-colors">
+                <td className="px-5 py-3 font-mono text-xs">{h.product_sku}</td>
+                <td className="px-5 py-3">{h.quantity}</td>
+                <td className="px-5 py-3">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-primary/10 text-primary">
+                    {h.destination_country}
+                  </span>
+                </td>
+                <td className="px-5 py-3">{h.total_pallets}</td>
+                <td className="px-5 py-3">{h.total_weight_kg} kg</td>
+                <td className="px-5 py-3 text-muted">{h.best_carrier || "–"}</td>
+                <td className="px-5 py-3 text-right font-medium">
+                  {h.best_price != null ? `${h.best_price.toLocaleString("de-DE", { minimumFractionDigits: 2 })} EUR` : "–"}
+                </td>
+                <td className="px-5 py-3 text-muted text-xs">
+                  {new Date(h.created_at).toLocaleDateString("de-DE")}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

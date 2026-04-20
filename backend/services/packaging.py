@@ -125,6 +125,9 @@ def calculate_packaging(
             items_per_carton=items_per_carton,
             total_weight_kg=round(total_weight, 2),
             total_volume_m3=round(total_volume, 4),
+            pallet_length_cm=pallet.length_cm,
+            pallet_width_cm=pallet.width_cm,
+            pallet_height_cm=pallet.height_cm,
         )
 
     pallet, items_per_pallet = find_best_pallet(item_l, item_w, item_h, item_weight, pallets)
@@ -146,4 +149,7 @@ def calculate_packaging(
         items_per_pallet=items_per_pallet,
         total_weight_kg=round(total_weight, 2),
         total_volume_m3=round(total_volume, 4),
+        pallet_length_cm=pallet.length_cm,
+        pallet_width_cm=pallet.width_cm,
+        pallet_height_cm=pallet.height_cm,
     )

@@ -27,54 +27,59 @@ export default function ImportForm() {
   };
 
   return (
-    <div className="max-w-lg space-y-4">
-      <form onSubmit={handleSubmit} className="space-y-4">
+    <div className="max-w-xl">
+      <div className="mb-6">
+        <h2 className="text-xl font-semibold text-white">Versandpreise importieren</h2>
+        <p className="text-sm text-muted mt-1">
+          CSV- oder Excel-Datei mit Preisstaffeln hochladen.
+        </p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="rounded-xl border border-border bg-card/30 p-6 space-y-5">
         <div>
-          <label className="block text-sm font-medium mb-1">Preisliste (CSV/Excel)</label>
+          <label className="block text-xs font-medium text-muted mb-1.5 uppercase tracking-wide">Preisliste (CSV / Excel)</label>
           <input
             type="file"
             accept=".csv,.xlsx,.xls"
             onChange={(e) => setFile(e.target.files?.[0] || null)}
-            className="w-full rounded border px-3 py-2 text-black"
+            className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-white file:mr-4 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-primary/10 file:text-primary hover:file:bg-primary/20"
             required
           />
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1">Versandhaus-Name (optional)</label>
+          <label className="block text-xs font-medium text-muted mb-1.5 uppercase tracking-wide">Spediteur (optional)</label>
           <input
             type="text"
             value={carrierName}
             onChange={(e) => setCarrierName(e.target.value)}
-            className="w-full rounded border px-3 py-2 text-black"
+            className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-white placeholder-muted/50 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors"
             placeholder="Wird aus Datei gelesen falls leer"
           />
         </div>
         <button
           type="submit"
           disabled={loading || !file}
-          className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:opacity-50"
+          className="rounded-lg bg-primary px-6 py-2.5 text-white font-medium hover:bg-primary-hover transition-colors disabled:opacity-50"
         >
           {loading ? "Importiere..." : "Importieren"}
         </button>
       </form>
 
       {error && (
-        <div className="rounded border border-red-400 bg-red-50 p-3 text-red-700">{error}</div>
+        <div className="mt-4 rounded-lg border border-danger/30 bg-danger/5 p-4 text-danger text-sm">
+          {error}
+        </div>
       )}
 
       {result && (
-        <div className="rounded border p-4">
-          <p>
-            <strong>{result.rows_imported}</strong> Zeilen importiert für{" "}
-            <strong>{result.carrier_name}</strong>
+        <div className="mt-4 rounded-lg border border-success/30 bg-success/5 p-4">
+          <p className="text-success font-medium">
+            {result.rows_imported} Zeilen importiert fuer <strong>{result.carrier_name}</strong>
           </p>
           {result.errors.length > 0 && (
-            <div className="mt-2 text-sm text-red-600">
-              <p className="font-medium">Fehler:</p>
+            <div className="mt-2 text-sm text-danger">
               <ul className="list-disc pl-5">
-                {result.errors.map((err, i) => (
-                  <li key={i}>{err}</li>
-                ))}
+                {result.errors.map((err, i) => <li key={i}>{err}</li>)}
               </ul>
             </div>
           )}

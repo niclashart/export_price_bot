@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from backend.config import settings
 from backend.db.connection import Base, local_engine
+from backend.db.migrate import run_migrations
 from backend.api.routes_calc import router as calc_router
 from backend.api.routes_import import router as import_router
 from backend.api.routes_products import router as products_router
@@ -14,6 +15,7 @@ from backend.api.routes_shipping import router as shipping_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    run_migrations(local_engine)
     Base.metadata.create_all(bind=local_engine)
     yield
 
