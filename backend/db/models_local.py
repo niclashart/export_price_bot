@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from sqlalchemy import Column, DateTime, Float, ForeignKey, Integer, String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.db.connection import Base
 
@@ -19,6 +19,7 @@ class ShippingPrice(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     carrier_id: Mapped[int] = mapped_column(ForeignKey("carriers.id"))
+    carrier: Mapped["Carrier"] = relationship()
     destination_country: Mapped[str] = mapped_column(String(10))
     destination_region: Mapped[str | None] = mapped_column(String(50), nullable=True)
     weight_from_kg: Mapped[float] = mapped_column(Float)

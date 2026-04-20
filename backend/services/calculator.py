@@ -60,21 +60,23 @@ def _find_shipping_options(
         .all()
     )
 
-    options = []
+    matched = []
+    fallback = []
     for p in prices:
+        carrier = p.carrier
+        opt = ShippingOption(
+            carrier=carrier.name,
+            price=p.price,
+            currency=p.currency,
+            transit_days=p.transit_days,
+        )
+        fallback.append(opt)
         if p.volume_from_m3 is not None and p.volume_to_m3 is not None:
             if not (p.volume_from_m3 <= volume_m3 <= p.volume_to_m3):
                 continue
-        carrier = p.carrier
-        options.append(
-            ShippingOption(
-                carrier=carrier.name,
-                price=p.price,
-                currency=p.currency,
-                transit_days=p.transit_days,
-            )
-        )
+        matched.append(opt)
 
+    options = matched if matched else fallback
     options.sort(key=lambda o: o.price)
     return options
 
